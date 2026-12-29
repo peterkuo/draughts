@@ -737,13 +737,17 @@
     }
     state.aiThinking = true;
     renderStatus();
-    aiTimer = setTimeout(() => {
+    const stillCurrent = () => aiTimer === timer && state.mode === 'solo' && currentBoard() === b &&
+      !b.winner && b.turn !== state.humanSide && state.viewPly === state.history.length - 1;
+    const timer = aiTimer = setTimeout(() => {
+      if (!stillCurrent()) return;
       try {
         const mv = AI.chooseMove(currentBoard(), state.level);
         state.aiThinking = false;
         if (mv) commitMove(mv, false);
         else renderAll();
       } catch {
+        if (!stillCurrent()) return;
         state.aiThinking = false;
         renderAll();
       }
@@ -1055,6 +1059,9 @@
   }
 
   function startOnlineRoom(role, code, hostSide) {
+    clearTimeout(aiTimer);
+    aiTimer = null;
+    state.aiThinking = false;
     if (typeof BoardPvP === 'undefined') return;
     closePvp();
     state.pvpRole = role;
