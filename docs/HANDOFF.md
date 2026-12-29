@@ -14,3 +14,7 @@
   - Round 1：78/100（補齊 18 語 10×10 FMJD 文案、手機 5 鍵單列、`evalBtn` 啟動態與 `matchMedia` 評估條同步、移除殘留 `checkers` 檔）
   - Round 2：**PASS · 98 / 100（0 P0, 0 P1, 0 P2）**
 - **本機預覽指令**：`node C:\projects\webApp\draughts\tools\preview.mjs`
+
+## 2026-12-29 多語增量（v002）
+
+修正網址語言優先和輪次、級別、評估選單用詞。依 R234 r2 核對 18 語入口、德語與阿語切換及已存偏好，已重建 offline.html。verify、嚴格 lint、smoke 通過。由 v001 升至 v002。僅複驗此變動及直接影響，未重評整款。
